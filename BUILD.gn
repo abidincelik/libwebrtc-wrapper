@@ -222,6 +222,22 @@ rtc_shared_library("libwebrtc") {
     ]
   }
 
+  # WMF H.264 decoder (Apixos): the operating system's licensed decoder, so
+  # libwebrtc itself can be built with rtc_use_h264=false.
+  if (is_win && !libwebrtc_intel_media_sdk) {
+    sources += [
+      "src/win/wmf_h264_decoder.cc",
+      "src/win/wmf_h264_decoder.h",
+      "src/win/wmf_h264_factory.cc",
+      "src/win/wmf_h264_factory.h",
+    ]
+    libs += [
+      "mfplat.lib",
+      "mfuuid.lib",
+      "ole32.lib",
+    ]
+  }
+
   # WMF H.265 support (Windows without Intel Media SDK)
   if (is_win && !libwebrtc_intel_media_sdk && rtc_use_h265) {
     sources += [
